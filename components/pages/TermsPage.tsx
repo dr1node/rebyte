@@ -1,9 +1,4 @@
-import LocalizedText from '../../components/LocalizedText';
-
-export const metadata = {
-  title: 'Terms · ReByte',
-  description: 'Terms and conditions for using the ReByte platform.',
-};
+import LocalizedText from '../LocalizedText';
 
 export default function TermsPage() {
   return (

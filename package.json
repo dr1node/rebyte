@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/generate-offline-assets.mjs",
     "start": "next start",
     "lint": "next lint"
   },
@@ -13,12 +13,14 @@
     "@huggingface/transformers": "^3.7.2",
     "@vercel/analytics": "^2.0.1",
     "browser-id3-writer": "^6.4.0",
+    "gray-matter": "^4.0.3",
     "jsbarcode": "^3.11.5",
     "jsmediatags": "^3.9.7",
     "jspdf": "^4.2.1",
     "jsqr": "^1.4.0",
     "lucide-react": "^1.21.0",
     "next": "14.2.5",
+    "next-mdx-remote": "^6.0.0",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.0.227",
     "qrcode": "^1.5.4",

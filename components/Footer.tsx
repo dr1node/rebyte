@@ -1,15 +1,16 @@
 'use client';
 
-import Link from 'next/link';
 import { categories } from '../lib/tools';
 import { useLanguage } from '../lib/LanguageContext';
 import LocalizedText from './LocalizedText';
+import LocalizedLink from './LocalizedLink';
 
 const footerLinks = [
-  { label: 'About', href: '/about' },
-  { label: 'Terms', href: '/terms' },
-  { label: 'Privacy', href: '/privacy' },
-];
+  { key: 'blog', href: '/blog' },
+  { key: 'about', href: '/about' },
+  { key: 'terms', href: '/terms' },
+  { key: 'privacy', href: '/privacy' },
+] as const;
 
 const portfolioUrl = 'https://rex.is-a.dev/';
 
@@ -30,9 +31,9 @@ export default function Footer() {
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-900 dark:text-slate-100">{t('categories')}</p>
           <div className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-400">
             {categories.map((category) => (
-              <Link key={category.key} href={`/tools?category=${category.key}`} className="block transition hover:text-sky-600 dark:hover:text-white">
+              <LocalizedLink key={category.key} href={`/tools?category=${category.key}`} className="block transition hover:text-sky-600 dark:hover:text-white">
                 {category.label}
-              </Link>
+              </LocalizedLink>
             ))}
           </div>
         </div>
@@ -40,13 +41,21 @@ export default function Footer() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-900 dark:text-slate-100">{t('links')}</p>
           <div className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-400">
-            <Link href="/#feedback" className="block transition hover:text-sky-600 dark:hover:text-white">
+            <LocalizedLink href="/#feedback" className="block transition hover:text-sky-600 dark:hover:text-white">
               {t('feedback')}
-            </Link>
+            </LocalizedLink>
+            <a
+              href="https://github.com/dr1node/rebyte"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block transition hover:text-sky-600 dark:hover:text-white"
+            >
+              {t('sourceCode')}
+            </a>
             {footerLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="inline-block transition hover:text-sky-600 dark:hover:text-white">
-                {link.label === 'Privacy' ? t('privacy') : link.label === 'Terms' ? t('terms') : t('about')}
-              </Link>
+              <LocalizedLink key={link.href} href={link.href} className="inline-block transition hover:text-sky-600 dark:hover:text-white">
+                {t(link.key)}
+              </LocalizedLink>
             ))}
           </div>
         </div>

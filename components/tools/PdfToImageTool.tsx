@@ -4,8 +4,11 @@ import { useState } from 'react';
 // @ts-ignore
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import FileDropzone from '../FileDropzone';
+import { useLanguage } from '../../lib/LanguageContext';
 
 export default function PdfToImageTool() {
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
   const [file, setFile] = useState<File | null>(null);
   const [format, setFormat] = useState<'png' | 'jpeg'>('png');
   const [imageUrls, setImageUrls] = useState<Array<{ url: string; name: string }>>([]);
@@ -16,7 +19,7 @@ export default function PdfToImageTool() {
     const selectedFile = files[0] ?? null;
     if (!selectedFile) return;
     if (selectedFile.type !== 'application/pdf') {
-      setError('Please upload a valid PDF file.');
+      setError(isIndonesian ? 'Silakan unggah file PDF yang valid.' : 'Please upload a valid PDF file.');
       setFile(null);
       return;
     }
@@ -60,7 +63,7 @@ export default function PdfToImageTool() {
 
       setImageUrls(generated);
     } catch (err) {
-      setError('Unable to convert PDF pages into images. Please try a different file.');
+      setError(isIndonesian ? 'Halaman PDF tidak dapat dikonversi menjadi gambar. Coba file lain.' : 'Unable to convert PDF pages into images. Please try a different file.');
     } finally {
       setProcessing(false);
     }
@@ -70,17 +73,19 @@ export default function PdfToImageTool() {
     <div className="space-y-6">
       <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 dark:border-slate-800/70 dark:bg-slate-900/95">
         <p className="text-sm text-slate-700 dark:text-slate-300">
-          Convert each PDF page into a high-quality PNG or JPG image right in your browser.
+          {isIndonesian
+            ? 'Konversi setiap halaman PDF menjadi gambar PNG atau JPG berkualitas tinggi langsung di browser.'
+            : 'Convert each PDF page into a high-quality PNG or JPG image right in your browser.'}
         </p>
       </div>
 
       <div className="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-soft dark:border-slate-800/70 dark:bg-slate-950">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-6">
-            <FileDropzone label="Upload PDF file" accept="application/pdf" onFiles={handleUpload} />
+            <FileDropzone label={isIndonesian ? 'Unggah file PDF' : 'Upload PDF file'} accept="application/pdf" onFiles={handleUpload} />
 
             <div className="rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">Output format</p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Format output' : 'Output format'}</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {['png', 'jpeg'].map((value) => (
                   <button
@@ -101,7 +106,7 @@ export default function PdfToImageTool() {
               disabled={!file || processing}
               className={`inline-flex w-full items-center justify-center rounded-3xl px-4 py-3 text-sm font-semibold text-white transition ${file ? 'bg-slate-900 hover:bg-slate-700' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
             >
-              {processing ? 'Converting…' : 'Convert PDF pages'}
+              {processing ? (isIndonesian ? 'Mengonversi…' : 'Converting…') : (isIndonesian ? 'Konversi halaman PDF' : 'Convert PDF pages')}
             </button>
 
             {error ? (
@@ -112,10 +117,10 @@ export default function PdfToImageTool() {
           </div>
 
           <div className="rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">Preview</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Pratinjau' : 'Preview'}</p>
             <div className="mt-4 min-h-[260px] overflow-hidden rounded-3xl bg-white p-4 dark:bg-slate-950">
               <p className="text-sm text-slate-500 dark:text-slate-400">
-                Each page will be converted into its own image file after conversion completes.
+                {isIndonesian ? 'Setiap halaman akan dikonversi menjadi file gambar tersendiri setelah proses selesai.' : 'Each page will be converted into its own image file after conversion completes.'}
               </p>
             </div>
           </div>
@@ -124,7 +129,7 @@ export default function PdfToImageTool() {
 
       {imageUrls.length > 0 ? (
         <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 dark:border-slate-800/70 dark:bg-slate-900/95">
-          <p className="text-sm font-semibold text-slate-900 dark:text-white">Download converted images</p>
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Unduh gambar hasil konversi' : 'Download converted images'}</p>
           <div className="mt-4 grid gap-4">
             {imageUrls.map((item) => (
               <a

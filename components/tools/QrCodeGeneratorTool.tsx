@@ -2,8 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import QRCode from 'qrcode';
+import { useLanguage } from '../../lib/LanguageContext';
 
 export default function QrCodeGeneratorTool() {
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
   const [text, setText] = useState('');
   const [size, setSize] = useState(256);
   const [url, setUrl] = useState('');
@@ -11,7 +14,7 @@ export default function QrCodeGeneratorTool() {
 
   const generateCode = async () => {
     if (!text.trim()) {
-      setError('Enter text or a link first.');
+      setError(isIndonesian ? 'Masukkan teks atau tautan terlebih dahulu.' : 'Enter text or a link first.');
       setUrl('');
       return;
     }
@@ -21,7 +24,7 @@ export default function QrCodeGeneratorTool() {
       const qr = await QRCode.toDataURL(text, { width: size, margin: 2 });
       setUrl(qr);
     } catch {
-      setError('Failed to generate QR code. Please try again.');
+      setError(isIndonesian ? 'QR code gagal dibuat. Silakan coba lagi.' : 'Failed to generate QR code. Please try again.');
     }
   };
 
@@ -36,15 +39,17 @@ export default function QrCodeGeneratorTool() {
   };
 
   const errorMessage = useMemo(() => {
-    if (text.length > 1024) return 'Text is too long for a QR code.';
+    if (text.length > 1024) return isIndonesian ? 'Teks terlalu panjang untuk QR code.' : 'Text is too long for a QR code.';
     return error;
-  }, [text, error]);
+  }, [text, error, isIndonesian]);
 
   return (
     <div className="space-y-6">
       <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 dark:border-slate-800/70 dark:bg-slate-900/95">
         <p className="text-sm text-slate-700 dark:text-slate-300">
-          Generate customizable QR codes for URLs, text, and contact information directly in your browser.
+          {isIndonesian
+            ? 'Buat QR code untuk URL, teks, dan informasi kontak langsung di browser.'
+            : 'Generate QR codes for URLs, text, and contact information directly in your browser.'}
         </p>
       </div>
 
@@ -52,18 +57,18 @@ export default function QrCodeGeneratorTool() {
         <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-5">
             <label className="block text-sm font-semibold text-slate-900 dark:text-white">
-              QR code content
+              {isIndonesian ? 'Konten QR code' : 'QR code content'}
               <textarea
                 rows={5}
                 value={text}
                 onChange={(event) => setText(event.target.value)}
-                placeholder="Enter a link, text, or contact data"
+                placeholder={isIndonesian ? 'Masukkan tautan, teks, atau informasi kontak' : 'Enter a link, text, or contact data'}
                 className="mt-3 w-full rounded-3xl border border-slate-200/80 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
               />
             </label>
 
             <label className="block text-sm font-semibold text-slate-900 dark:text-white">
-              Size
+              {isIndonesian ? 'Ukuran' : 'Size'}
               <input
                 type="range"
                 min={128}
@@ -82,7 +87,7 @@ export default function QrCodeGeneratorTool() {
                 onClick={generateCode}
                 className="rounded-3xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
               >
-                Generate QR Code
+                {isIndonesian ? 'Buat QR Code' : 'Generate QR Code'}
               </button>
               <button
                 type="button"
@@ -90,7 +95,7 @@ export default function QrCodeGeneratorTool() {
                 disabled={!url}
                 className={`rounded-3xl px-5 py-3 text-sm font-semibold text-white transition ${url ? 'bg-sky-600 hover:bg-sky-500' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
               >
-                Download
+                {isIndonesian ? 'Unduh' : 'Download'}
               </button>
             </div>
 
@@ -102,12 +107,12 @@ export default function QrCodeGeneratorTool() {
           </div>
 
           <div className="rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">Preview</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Pratinjau' : 'Preview'}</p>
             <div className="mt-4 min-h-[260px] overflow-hidden rounded-3xl bg-white p-4 dark:bg-slate-950">
               {url ? (
-                <img src={url} alt="QR code preview" className="mx-auto h-full w-full object-contain" />
+                <img src={url} alt={isIndonesian ? 'Pratinjau QR code' : 'QR code preview'} className="mx-auto h-full w-full object-contain" />
               ) : (
-                <p className="text-sm text-slate-500 dark:text-slate-400">Generated QR code preview will appear here.</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">{isIndonesian ? 'Pratinjau QR code akan muncul di sini.' : 'Generated QR code preview will appear here.'}</p>
               )}
             </div>
           </div>

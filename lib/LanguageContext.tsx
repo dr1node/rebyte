@@ -4,12 +4,11 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 export type Language = 'en' | 'id';
 
-const LANGUAGE_STORAGE_KEY = 'rebyte-language';
-
 const translations = {
   en: {
     home: 'Home',
     tools: 'Tools',
+    blog: 'Blog',
     about: 'About',
     search: 'Search',
     searchTools: 'Search tools, categories, or descriptions',
@@ -22,13 +21,14 @@ const translations = {
     indonesian: 'Indonesia',
     categories: 'Categories',
     links: 'Links',
+    sourceCode: 'Open source code',
     developer: 'Developer',
     visitPortfolio: 'Visit Portfolio',
     privacy: 'Privacy',
     terms: 'Terms',
     language: 'Language',
     freeOnlineTools: 'Free Online Tools',
-    heroTitle: 'Fast, privacy-friendly tools for developers, students, and everyone.',
+    heroTitle: 'ReByte — Free Online Utility Tools',
     heroDescription: 'A modern suite of utility tools built for performance, accessibility, and scalability without databases or login.',
     searchResults: 'Search results',
     showingResults: 'Showing results',
@@ -76,6 +76,7 @@ const translations = {
   id: {
     home: 'Beranda',
     tools: 'Alat',
+    blog: 'Blog',
     about: 'Tentang',
     search: 'Cari',
     searchTools: 'Cari alat, kategori, atau deskripsi',
@@ -88,13 +89,14 @@ const translations = {
     indonesian: 'Indonesia',
     categories: 'Kategori',
     links: 'Tautan',
+    sourceCode: 'Lihat kode sumber',
     developer: 'Pengembang',
     visitPortfolio: 'Kunjungi Portofolio',
     privacy: 'Privasi',
     terms: 'Ketentuan',
     language: 'Bahasa',
     freeOnlineTools: 'Alat Online Gratis',
-    heroTitle: 'Alat cepat dan ramah privasi untuk developer, pelajar, dan semua orang.',
+    heroTitle: 'ReByte — Alat Utilitas Online Gratis',
     heroDescription: 'Kumpulan alat utilitas modern yang dibuat untuk performa, aksesibilitas, dan skalabilitas tanpa database atau login.',
     searchResults: 'Hasil pencarian',
     showingResults: 'Menampilkan hasil',
@@ -147,38 +149,19 @@ interface LanguageContextValue {
   language: Language;
   // eslint-disable-next-line no-unused-vars
   setLanguage: (language: Language) => void;
-  toggleLanguage: () => void;
   // eslint-disable-next-line no-unused-vars
   t: (key: TranslationKey) => string;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-function getInitialLanguage(): Language {
-  if (typeof document === 'undefined') return 'en';
-  return document.documentElement.dataset.language === 'id' ? 'id' : 'en';
-}
-
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en');
-
-  useEffect(() => {
-    const initialLanguage = getInitialLanguage();
-    setLanguageState(initialLanguage);
-    document.documentElement.dataset.language = initialLanguage;
-    document.documentElement.lang = initialLanguage === 'id' ? 'id' : 'en';
-  }, []);
+export function LanguageProvider({ children, initialLanguage }: { children: ReactNode; initialLanguage: Language }) {
+  const [language, setLanguageState] = useState<Language>(initialLanguage);
 
   const setLanguage = (nextLanguage: Language) => {
     setLanguageState(nextLanguage);
     document.documentElement.dataset.language = nextLanguage;
     document.documentElement.lang = nextLanguage === 'id' ? 'id' : 'en';
-
-    try {
-      localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage);
-    } catch (_) {
-      // The language remains active for this session when storage is unavailable.
-    }
   };
 
   useEffect(() => {
@@ -189,7 +172,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     () => ({
       language,
       setLanguage,
-      toggleLanguage: () => setLanguage(language === 'en' ? 'id' : 'en'),
       t: (key) => translations[language][key],
     }),
     [language]

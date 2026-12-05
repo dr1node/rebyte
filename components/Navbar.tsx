@@ -1,11 +1,11 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, Search, X } from 'lucide-react';
 import MobileNavDrawer from './MobileNavDrawer';
+import LocalizedLink from './LocalizedLink';
 import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
 import InstallAppButton from './InstallAppButton';
@@ -13,12 +13,14 @@ import { useLanguage } from '../lib/LanguageContext';
 import { getLocalizedTool, getToolNames, toolMatchesSearch } from '../lib/toolTranslations';
 import { tools } from '../lib/tools';
 import { setBodyScrollLocked } from '../lib/bodyScrollLock';
+import { getLocalizedPathname } from '../lib/localeRouting';
 import logoImage from '../img/ReByte navbar logo.png';
 import logoImageLight from '../img/ReByte navbar logo light mode.png';
 
 const navigation = [
   { key: 'home', href: '/' },
   { key: 'tools', href: '/tools' },
+  { key: 'blog', href: '/blog' },
   { key: 'about', href: '/about' },
 ] as const;
 
@@ -47,7 +49,7 @@ function SearchResultName({ tool }: { tool: (typeof tools)[number] }) {
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -116,25 +118,25 @@ export default function Navbar() {
   const handleSelectTool = (slug: string) => {
     setSearchOpen(false);
     setSearchQuery('');
-    router.push(`/tools/${slug}`);
+    router.push(getLocalizedPathname(`/tools/${slug}`, language));
   };
 
   const navLinks = useMemo(
     () =>
       navigation.map((item) => (
-        <Link
+        <LocalizedLink
           key={item.href}
           href={item.href}
           className={`text-sm font-medium transition-colors duration-200 ${
-            pathname === item.href
+            pathname === getLocalizedPathname(item.href, language)
               ? 'text-sky-600 dark:text-sky-400'
               : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
           }`}
         >
           {t(item.key)}
-        </Link>
+        </LocalizedLink>
       )),
-    [pathname, t]
+    [language, pathname, t]
   );
 
   const controlButtonClassName =
@@ -150,7 +152,7 @@ export default function Navbar() {
         } backdrop-blur-xl`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link href="/" className="flex min-w-0 items-center text-slate-900 dark:text-white" aria-label="ReByte home">
+          <LocalizedLink href="/" className="flex min-w-0 items-center text-slate-900 dark:text-white" aria-label="ReByte home">
             <div className="relative flex h-9 items-center justify-center sm:h-10 md:h-11">
               <Image
                 src={isDarkMode ? logoImage : logoImageLight}
@@ -162,7 +164,7 @@ export default function Navbar() {
                 className="h-full w-auto max-w-[152px] object-contain sm:max-w-[192px] md:max-w-[208px]"
               />
             </div>
-          </Link>
+          </LocalizedLink>
 
           <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
             {navLinks}

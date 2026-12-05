@@ -59,6 +59,7 @@ const PhotoRedactorTool = dynamic(() => import('./tools/PhotoRedactorTool'), { s
 const MonthlyBudgetTool = dynamic(() => import('./tools/MonthlyBudgetTool'), { ssr: false });
 const RecipeScalerTool = dynamic(() => import('./tools/RecipeScalerTool'), { ssr: false });
 const PhotoCollageMakerTool = dynamic(() => import('./tools/PhotoCollageMakerTool'), { ssr: false });
+const VideoToImageTool = dynamic(() => import('./tools/VideoToImageTool'), { ssr: false });
 
 export const toolComponents: Record<ToolSlug, ComponentType> = {
   'json-formatter': JsonFormatterTool,
@@ -118,4 +119,5 @@ export const toolComponents: Record<ToolSlug, ComponentType> = {
   'monthly-budget': MonthlyBudgetTool,
   'recipe-scaler': RecipeScalerTool,
   'photo-collage-maker': PhotoCollageMakerTool,
+  'video-to-image': VideoToImageTool,
 };

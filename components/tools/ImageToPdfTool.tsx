@@ -3,8 +3,11 @@
 import { useState } from 'react';
 import { jsPDF } from 'jspdf';
 import FileDropzone from '../FileDropzone';
+import { useLanguage } from '../../lib/LanguageContext';
 
 export default function ImageToPdfTool() {
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
   const [file, setFile] = useState<File | null>(null);
   const [imageSrc, setImageSrc] = useState<string>('');
   const [error, setError] = useState('');
@@ -16,7 +19,7 @@ export default function ImageToPdfTool() {
     if (!selectedFile) return;
 
     if (!selectedFile.type.startsWith('image/')) {
-      setError('Please upload a valid image file.');
+      setError(isIndonesian ? 'Silakan unggah file gambar yang valid.' : 'Please upload a valid image file.');
       setFile(null);
       setImageSrc('');
       setFileName('');
@@ -62,7 +65,7 @@ export default function ImageToPdfTool() {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
     } catch (err) {
-      setError('Unable to convert image to PDF. Please try another file.');
+      setError(isIndonesian ? 'Gambar tidak dapat dikonversi ke PDF. Coba file lain.' : 'Unable to convert image to PDF. Please try another file.');
     } finally {
       setLoading(false);
     }
@@ -72,15 +75,17 @@ export default function ImageToPdfTool() {
     <div className="space-y-6">
       <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 dark:border-slate-800/70 dark:bg-slate-900/95">
         <p className="text-sm text-slate-700 dark:text-slate-300">
-          Convert an image file into a PDF document. Supports JPEG, PNG, and most browser-supported image formats.
+          {isIndonesian
+            ? 'Konversi file gambar menjadi dokumen PDF. Mendukung JPEG, PNG, dan sebagian besar format gambar yang didukung browser.'
+            : 'Convert an image file into a PDF document. Supports JPEG, PNG, and most browser-supported image formats.'}
         </p>
       </div>
 
       <div className="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-soft dark:border-slate-800/70 dark:bg-slate-950">
-        <FileDropzone label="Upload image file" accept="image/*" onFiles={handleUpload} />
+        <FileDropzone label={isIndonesian ? 'Unggah file gambar' : 'Upload image file'} accept="image/*" onFiles={handleUpload} />
 
         {fileName ? (
-          <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">Selected file: {fileName}</p>
+          <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">{isIndonesian ? 'File terpilih:' : 'Selected file:'} {fileName}</p>
         ) : null}
 
         {error ? (
@@ -91,21 +96,21 @@ export default function ImageToPdfTool() {
 
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">Preview</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Pratinjau' : 'Preview'}</p>
             <div className="mt-4 min-h-[240px] overflow-hidden rounded-3xl bg-white p-4 dark:bg-slate-950">
               {imageSrc ? (
-                <img src={imageSrc} alt="Image preview" className="h-full w-full object-contain" />
+                <img src={imageSrc} alt={isIndonesian ? 'Pratinjau gambar' : 'Image preview'} className="h-full w-full object-contain" />
               ) : (
-                <p className="text-sm text-slate-500 dark:text-slate-400">Upload an image to preview it here.</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">{isIndonesian ? 'Unggah gambar untuk melihat pratinjaunya di sini.' : 'Upload an image to preview it here.'}</p>
               )}
             </div>
           </div>
 
           <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
             <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300">
-              <p className="font-semibold text-slate-900 dark:text-white">PDF options</p>
-              <p>Images are scaled to fit an A4 page while preserving aspect ratio.</p>
-              <p>Conversion happens locally in your browser.</p>
+              <p className="font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Opsi PDF' : 'PDF options'}</p>
+              <p>{isIndonesian ? 'Ukuran gambar disesuaikan agar pas pada halaman A4 dengan mempertahankan rasio aspek.' : 'Images are scaled to fit an A4 page while preserving aspect ratio.'}</p>
+              <p>{isIndonesian ? 'Konversi dilakukan secara lokal di browser.' : 'Conversion happens locally in your browser.'}</p>
             </div>
             <button
               type="button"
@@ -113,7 +118,7 @@ export default function ImageToPdfTool() {
               disabled={!file || loading}
               className={`mt-4 inline-flex w-full items-center justify-center rounded-3xl px-4 py-3 text-sm font-semibold text-white transition ${file ? 'bg-slate-900 hover:bg-slate-700' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
             >
-              {loading ? 'Converting…' : 'Download PDF'}
+              {loading ? (isIndonesian ? 'Mengonversi…' : 'Converting…') : (isIndonesian ? 'Unduh PDF' : 'Download PDF')}
             </button>
           </div>
         </div>

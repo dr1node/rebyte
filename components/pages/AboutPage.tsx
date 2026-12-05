@@ -1,11 +1,6 @@
-import Link from 'next/link';
-import AboutFAQ from '../../components/AboutFAQ';
-import LocalizedText from '../../components/LocalizedText';
-
-export const metadata = {
-  title: 'About · ReByte',
-  description: 'Learn more about ReByte, a modern suite of free online utilities.',
-};
+import AboutFAQ from '../AboutFAQ';
+import LocalizedLink from '../LocalizedLink';
+import LocalizedText from '../LocalizedText';
 
 export default function AboutPage() {
   return (
@@ -40,8 +35,8 @@ export default function AboutPage() {
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-sky-600 dark:text-sky-400"><LocalizedText en="Offline-first PWA" id="PWA offline-first" /></p>
               <p className="mt-4 text-base leading-7 text-slate-700 dark:text-slate-200">
                 <LocalizedText
-                  en="ReByte now works as a Progressive Web App with offline-first support. The app loads its key pages and tool assets in advance, so the tools remain fully usable without an internet connection. Feedback and analytics requests are queued locally and automatically synced when the connection returns."
-                  id="ReByte kini berfungsi sebagai Progressive Web App dengan dukungan offline-first. Aplikasi memuat halaman utama dan aset alat lebih dulu, sehingga alat tetap dapat digunakan sepenuhnya tanpa koneksi internet. Permintaan feedback dan analytics disimpan dalam antrean lokal lalu otomatis tersinkronisasi saat koneksi kembali."
+                  en="ReByte works as a Progressive Web App. Pages and assets are saved on this browser for offline use. Background removal needs an internet connection the first time to download its AI model; after it finishes, the model is cached for later offline use on this device. Feedback and analytics requests are queued locally and synced when the connection returns."
+                  id="ReByte berfungsi sebagai Progressive Web App. Halaman dan aset disimpan di browser ini agar dapat digunakan offline. Hapus background memerlukan koneksi internet pada penggunaan pertama untuk mengunduh model AI; setelah selesai, model disimpan untuk penggunaan offline berikutnya di perangkat ini. Permintaan feedback dan analytics disimpan secara lokal lalu disinkronkan saat koneksi kembali."
                 />
               </p>
             </div>
@@ -59,12 +54,12 @@ export default function AboutPage() {
               ))}
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href="/tools" className="inline-flex items-center justify-center rounded-3xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
+              <LocalizedLink href="/tools" className="inline-flex items-center justify-center rounded-3xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
                 <LocalizedText en="Browse tools" id="Lihat alat" />
-              </Link>
-              <Link href="/" className="inline-flex items-center justify-center rounded-3xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
+              </LocalizedLink>
+              <LocalizedLink href="/" className="inline-flex items-center justify-center rounded-3xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
                 <LocalizedText en="Explore the homepage" id="Jelajahi beranda" />
-              </Link>
+              </LocalizedLink>
             </div>
           </div>
         </section>
@@ -193,12 +188,12 @@ export default function AboutPage() {
               <h3 className="mt-5 text-2xl font-semibold text-slate-900 dark:text-white"><LocalizedText en="Start using tools in seconds." id="Mulai gunakan alat dalam hitungan detik." /></h3>
               <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-300"><LocalizedText en="Open the tools page, choose a utility, and paste your content. No setup required." id="Buka halaman alat, pilih utilitas, dan tempel konten Anda. Tanpa setup." /></p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/tools" className="inline-flex items-center justify-center rounded-3xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
+                <LocalizedLink href="/tools" className="inline-flex items-center justify-center rounded-3xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
                   <LocalizedText en="View tools" id="Lihat alat" />
-                </Link>
-                <Link href="/" className="inline-flex items-center justify-center rounded-3xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
+                </LocalizedLink>
+                <LocalizedLink href="/" className="inline-flex items-center justify-center rounded-3xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
                   <LocalizedText en="Return home" id="Kembali ke beranda" />
-                </Link>
+                </LocalizedLink>
               </div>
             </div>
           </div>

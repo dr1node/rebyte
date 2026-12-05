@@ -2,9 +2,12 @@
 
 import { useMemo, useState } from 'react';
 import FileDropzone from '../FileDropzone';
+import { useLanguage } from '../../lib/LanguageContext';
 
 export default function TextCaseConverterTool() {
-  const [text, setText] = useState('Type or paste text here to convert case.');
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
+  const [text, setText] = useState(isIndonesian ? 'Ketik atau tempel teks di sini untuk mengubah huruf.' : 'Type or paste text here to convert case.');
   const [mode, setMode] = useState<'normal' | 'upper' | 'lower' | 'title'>('normal');
   const [fileName, setFileName] = useState<string>('');
   const [error, setError] = useState('');
@@ -29,7 +32,7 @@ export default function TextCaseConverterTool() {
       setFileName(selected.name);
       setError('');
     } catch (err) {
-      setError('Unable to read file. Please upload a valid text file.');
+      setError(isIndonesian ? 'File tidak dapat dibaca. Silakan unggah file teks yang valid.' : 'Unable to read file. Please upload a valid text file.');
       setFileName('');
     }
   };
@@ -49,10 +52,10 @@ export default function TextCaseConverterTool() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4">
-        <FileDropzone label="Upload text file" accept="text/*,.txt,.md,.csv" onFiles={handleFileUpload} />
+        <FileDropzone label={isIndonesian ? 'Unggah file teks' : 'Upload text file'} accept="text/*,.txt,.md,.csv" onFiles={handleFileUpload} />
 
         {fileName ? (
-          <p className="text-sm text-slate-500 dark:text-slate-400">Loaded file: {fileName}</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">{isIndonesian ? 'File dimuat:' : 'Loaded file:'} {fileName}</p>
         ) : null}
 
         {error ? (
@@ -63,7 +66,7 @@ export default function TextCaseConverterTool() {
       </div>
 
       <label className="space-y-3">
-        <span className="text-sm font-semibold text-slate-900 dark:text-white">Original text</span>
+        <span className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Teks asli' : 'Original text'}</span>
         <textarea
           value={text}
           onChange={(event) => setText(event.target.value)}
@@ -74,10 +77,10 @@ export default function TextCaseConverterTool() {
 
       <div className="flex flex-wrap gap-3">
         {[
-          { label: 'Original', value: 'normal' },
-          { label: 'UPPERCASE', value: 'upper' },
-          { label: 'lowercase', value: 'lower' },
-          { label: 'Title Case', value: 'title' },
+          { label: isIndonesian ? 'Asli' : 'Original', value: 'normal' },
+          { label: isIndonesian ? 'HURUF BESAR' : 'UPPERCASE', value: 'upper' },
+          { label: isIndonesian ? 'huruf kecil' : 'lowercase', value: 'lower' },
+          { label: isIndonesian ? 'Kapitalisasi Judul' : 'Title Case', value: 'title' },
         ].map((action) => (
           <button
             key={action.value}
@@ -91,7 +94,7 @@ export default function TextCaseConverterTool() {
       </div>
 
       <label className="space-y-3">
-        <span className="text-sm font-semibold text-slate-900 dark:text-white">Converted text</span>
+        <span className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Teks hasil konversi' : 'Converted text'}</span>
         <textarea
           value={result}
           readOnly
@@ -105,7 +108,7 @@ export default function TextCaseConverterTool() {
         onClick={downloadResult}
         className="inline-flex items-center justify-center rounded-3xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
       >
-        Download converted text
+        {isIndonesian ? 'Unduh teks hasil konversi' : 'Download converted text'}
       </button>
     </div>
   );

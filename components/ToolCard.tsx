@@ -1,10 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import type { Tool } from '../lib/tools';
 import { useLanguage } from '../lib/LanguageContext';
 import { getLocalizedTool, getToolNames } from '../lib/toolTranslations';
+import LocalizedLink from './LocalizedLink';
 
 export default function ToolCard({
   tool,
@@ -19,7 +19,7 @@ export default function ToolCard({
   const shouldShowAlternateName = showAlternateName && Boolean(alternateName);
 
   return (
-    <Link
+    <LocalizedLink
       href={`/tools/${tool.slug}`}
       className="group flex h-full flex-col justify-between rounded-3xl border border-slate-200/80 bg-white/95 p-5 shadow-[0_18px_45px_-26px_rgba(15,23,42,0.28)] transition hover:-translate-y-1 hover:border-sky-300/60 hover:bg-slate-50 hover:shadow-[0_24px_50px_-24px_rgba(2,132,199,0.32)] dark:border-slate-800/80 dark:bg-slate-900/95 dark:hover:border-sky-500/50 dark:hover:bg-slate-950"
       aria-label={`${t('openTool')} ${localizedTool.name}`}
@@ -50,6 +50,6 @@ export default function ToolCard({
         </span>
         {tool.popular ? <span className="font-medium text-sky-600 dark:text-sky-400">{t('popular')}</span> : null}
       </div>
-    </Link>
+    </LocalizedLink>
   );
 }

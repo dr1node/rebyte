@@ -5,6 +5,7 @@ tsconfig.tsbuildinfo
 # Next.js
 .next/
 out/
+public/offline-assets.json
 
 # environment
 .env

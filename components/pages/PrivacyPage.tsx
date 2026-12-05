@@ -1,9 +1,4 @@
-import LocalizedText from '../../components/LocalizedText';
-
-export const metadata = {
-  title: 'Privacy · ReByte',
-  description: 'Privacy policy for ReByte and how user data is handled.',
-};
+import LocalizedText from '../LocalizedText';
 
 export default function PrivacyPage() {
   return (
