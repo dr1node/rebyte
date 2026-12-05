@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import QRCode from 'qrcode';
+import { useLanguage } from '../../lib/LanguageContext';
 // @ts-ignore
 import JsBarcode from 'jsbarcode';
 
@@ -12,6 +13,8 @@ const barcodeFormats = [
 ] as const;
 
 export default function BarcodeGeneratorTool() {
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
   const [format, setFormat] = useState<'CODE128' | 'EAN13' | 'QR'>('CODE128');
   const [value, setValue] = useState('123456789012');
   const [outputUrl, setOutputUrl] = useState('');
@@ -19,17 +22,17 @@ export default function BarcodeGeneratorTool() {
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   const placeholder = useMemo(() => {
-    if (format === 'EAN13') return 'Enter 12 or 13 digits';
-    if (format === 'CODE128') return 'Enter any text or numbers';
-    return 'Enter text or URL';
-  }, [format]);
+    if (format === 'EAN13') return isIndonesian ? 'Masukkan 12 atau 13 digit' : 'Enter 12 or 13 digits';
+    if (format === 'CODE128') return isIndonesian ? 'Masukkan teks atau angka' : 'Enter any text or numbers';
+    return isIndonesian ? 'Masukkan teks atau URL' : 'Enter text or URL';
+  }, [format, isIndonesian]);
 
   const generateBarcode = async () => {
     setError('');
     setOutputUrl('');
 
     if (!value.trim()) {
-      setError('Enter a value to generate the barcode.');
+      setError(isIndonesian ? 'Masukkan nilai untuk membuat barcode.' : 'Enter a value to generate the barcode.');
       return;
     }
 
@@ -44,7 +47,7 @@ export default function BarcodeGeneratorTool() {
       }
 
       if (format === 'EAN13' && !/^\d{12,13}$/.test(value)) {
-        setError('EAN-13 requires 12 or 13 digits.');
+        setError(isIndonesian ? 'EAN-13 memerlukan 12 atau 13 digit.' : 'EAN-13 requires 12 or 13 digits.');
         return;
       }
 
@@ -65,7 +68,7 @@ export default function BarcodeGeneratorTool() {
         setOutputUrl(encoded);
       }
     } catch (err) {
-      setError('Unable to generate barcode. Please verify the input and try again.');
+      setError(isIndonesian ? 'Barcode tidak dapat dibuat. Periksa input lalu coba lagi.' : 'Unable to generate barcode. Please verify the input and try again.');
     }
   };
 
@@ -83,7 +86,9 @@ export default function BarcodeGeneratorTool() {
     <div className="space-y-6">
       <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 dark:border-slate-800/70 dark:bg-slate-900/95">
         <p className="text-sm text-slate-700 dark:text-slate-300">
-          Create Code128, EAN, or QR barcodes in the browser and download them instantly.
+          {isIndonesian
+            ? 'Buat barcode Code128, EAN, atau QR di browser dan langsung unduh hasilnya.'
+            : 'Create Code128, EAN, or QR barcodes in the browser and download them instantly.'}
         </p>
       </div>
 
@@ -91,7 +96,7 @@ export default function BarcodeGeneratorTool() {
         <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-6">
             <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-4 dark:border-slate-800/70 dark:bg-slate-900">
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">Barcode type</p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Jenis barcode' : 'Barcode type'}</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 {barcodeFormats.map((item) => (
                   <button
@@ -107,7 +112,7 @@ export default function BarcodeGeneratorTool() {
             </div>
 
             <label className="block text-sm font-semibold text-slate-900 dark:text-white">
-              Barcode value
+              {isIndonesian ? 'Nilai barcode' : 'Barcode value'}
               <input
                 type="text"
                 value={value}
@@ -122,7 +127,7 @@ export default function BarcodeGeneratorTool() {
               onClick={generateBarcode}
               className="inline-flex w-full items-center justify-center rounded-3xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
             >
-              Generate barcode
+              {isIndonesian ? 'Buat barcode' : 'Generate barcode'}
             </button>
 
             {error ? (
@@ -133,14 +138,14 @@ export default function BarcodeGeneratorTool() {
           </div>
 
           <div className="rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">Preview</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Pratinjau' : 'Preview'}</p>
             <div className="mt-4 min-h-[260px] overflow-hidden rounded-3xl bg-white p-4 dark:bg-slate-950">
               {outputUrl ? (
                 <div className="flex h-full items-center justify-center">
-                  <img src={outputUrl} alt="Generated barcode" className="max-h-[220px] max-w-full object-contain" />
+                  <img src={outputUrl} alt={isIndonesian ? 'Barcode yang dibuat' : 'Generated barcode'} className="max-h-[220px] max-w-full object-contain" />
                 </div>
               ) : (
-                <p className="text-sm text-slate-500 dark:text-slate-400">Your barcode preview appears here after generation.</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">{isIndonesian ? 'Pratinjau barcode akan muncul di sini setelah dibuat.' : 'Your barcode preview appears here after generation.'}</p>
               )}
             </div>
             <div className="mt-4 flex gap-3">
@@ -150,7 +155,7 @@ export default function BarcodeGeneratorTool() {
                 disabled={!outputUrl}
                 className={`inline-flex flex-1 items-center justify-center rounded-3xl px-4 py-3 text-sm font-semibold text-white transition ${outputUrl ? 'bg-sky-600 hover:bg-sky-500' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
               >
-                Download
+                {isIndonesian ? 'Unduh' : 'Download'}
               </button>
             </div>
           </div>

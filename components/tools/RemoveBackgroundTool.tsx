@@ -22,6 +22,7 @@ type ToolCopy = {
   removing: string;
   done: string;
   error: string;
+  offlineModelError: string;
   original: string;
   result: string;
   originalHint: string;
@@ -39,11 +40,12 @@ const copyByLanguage: Record<'en' | 'id', ToolCopy> = {
     loadingWasm: 'Loading AI model with WASM...',
     loadingModel: 'Loading AI model...',
     firstLoadTitle: 'First-time setup may take a little longer',
-    firstLoadDescription: 'The AI model is being downloaded and prepared in your browser. It will be cached for future use.',
-    firstLoadWarning: 'Please keep this tab open until the process is complete.',
+    firstLoadDescription: 'The first use needs an internet connection to download the AI model. Once loaded, it is cached in this browser for later offline use on this device.',
+    firstLoadWarning: 'Stay connected and keep this tab open until processing is complete.',
     removing: 'Removing background...',
     done: 'Background removed.',
     error: 'Could not remove the background. Try a smaller JPG, PNG, or WebP image.',
+    offlineModelError: 'The AI model is not cached yet. Connect to the internet and process an image once before using this tool offline.',
     original: 'Original',
     result: 'Transparent result',
     originalHint: 'Upload an image to preview it here.',
@@ -59,11 +61,12 @@ const copyByLanguage: Record<'en' | 'id', ToolCopy> = {
     loadingWasm: 'Memuat model AI dengan WASM...',
     loadingModel: 'Memuat model AI...',
     firstLoadTitle: 'Proses pertama mungkin memakan waktu lebih lama',
-    firstLoadDescription: 'Model AI sedang diunduh dan disiapkan di browser Anda. Model akan disimpan di cache untuk penggunaan berikutnya.',
-    firstLoadWarning: 'Jangan tutup tab ini sebelum proses selesai.',
+    firstLoadDescription: 'Pemakaian pertama memerlukan koneksi internet untuk mengunduh model AI. Setelah selesai dimuat, model disimpan di browser ini agar dapat digunakan offline di perangkat ini.',
+    firstLoadWarning: 'Tetap terhubung ke internet dan jangan tutup tab sampai pemrosesan selesai.',
     removing: 'Menghapus background...',
     done: 'Background berhasil dihapus.',
     error: 'Background tidak dapat dihapus. Coba gambar JPG, PNG, atau WebP yang lebih kecil.',
+    offlineModelError: 'Model AI belum tersimpan di cache. Hubungkan ke internet dan proses satu gambar sebelum menggunakan alat ini secara offline.',
     original: 'Asli',
     result: 'Hasil transparan',
     originalHint: 'Unggah gambar untuk melihat pratinjau.',
@@ -246,7 +249,7 @@ export default function RemoveBackgroundTool() {
       setStatus(copy.done);
     } catch (processingError) {
       if (processId.current !== currentProcess) return;
-      setError(copy.error);
+      setError(navigator.onLine ? copy.error : copy.offlineModelError);
       setLoadingModel(false);
       setStatus('');
     } finally {

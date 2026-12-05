@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import FileDropzone from '../FileDropzone';
+import { useLanguage } from '../../lib/LanguageContext';
 
 const formatBytes = (bytes: number) => {
   if (bytes === 0) return '0 B';
@@ -12,6 +13,8 @@ const formatBytes = (bytes: number) => {
 };
 
 export default function PdfMergeTool() {
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
   const [files, setFiles] = useState<File[]>([]);
   const [mergedUrl, setMergedUrl] = useState('');
   const [error, setError] = useState('');
@@ -21,7 +24,7 @@ export default function PdfMergeTool() {
     const pdfFiles = selectedFiles.filter((file) => file.type === 'application/pdf');
 
     if (!pdfFiles.length) {
-      setError('Please choose one or more PDF files.');
+      setError(isIndonesian ? 'Pilih satu atau beberapa file PDF.' : 'Please choose one or more PDF files.');
       setFiles([]);
       return;
     }
@@ -51,7 +54,7 @@ export default function PdfMergeTool() {
       const url = URL.createObjectURL(blob);
       setMergedUrl(url);
     } catch (err) {
-      setError('Unable to merge the selected PDF files. Please try again.');
+      setError(isIndonesian ? 'File PDF yang dipilih tidak dapat digabungkan. Silakan coba lagi.' : 'Unable to merge the selected PDF files. Please try again.');
     } finally {
       setMerging(false);
     }
@@ -71,13 +74,15 @@ export default function PdfMergeTool() {
     <div className="space-y-6">
       <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 dark:border-slate-800/70 dark:bg-slate-900/95">
         <p className="text-sm text-slate-700 dark:text-slate-300">
-          Merge multiple PDFs into one combined file directly in your browser without sending data to a server.
+          {isIndonesian
+            ? 'Gabungkan beberapa PDF menjadi satu file langsung di browser tanpa mengirim data ke server.'
+            : 'Merge multiple PDFs into one combined file directly in your browser without sending data to a server.'}
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
         <div className="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-soft dark:border-slate-800/70 dark:bg-slate-950">
-          <FileDropzone label="Upload PDF files" accept="application/pdf" multiple onFiles={handleUpload} />
+          <FileDropzone label={isIndonesian ? 'Unggah file PDF' : 'Upload PDF files'} accept="application/pdf" multiple onFiles={handleUpload} />
 
           {error ? (
             <p className="mt-4 rounded-3xl border border-rose-300/70 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-600/60 dark:bg-rose-900/30 dark:text-rose-200">
@@ -87,7 +92,7 @@ export default function PdfMergeTool() {
 
           <div className="mt-6 space-y-4">
             <div className="rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">Selected files</p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'File terpilih' : 'Selected files'}</p>
               <div className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
                 {files.length ? (
                   files.map((file) => (
@@ -97,7 +102,7 @@ export default function PdfMergeTool() {
                     </div>
                   ))
                 ) : (
-                  <p>No PDF files selected yet.</p>
+                  <p>{isIndonesian ? 'Belum ada file PDF yang dipilih.' : 'No PDF files selected yet.'}</p>
                 )}
               </div>
             </div>
@@ -108,21 +113,21 @@ export default function PdfMergeTool() {
               disabled={!files.length || merging}
               className={`inline-flex w-full items-center justify-center rounded-3xl px-4 py-3 text-sm font-semibold text-white transition ${files.length ? 'bg-slate-900 hover:bg-slate-700' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
             >
-              {merging ? 'Merging…' : 'Merge PDFs'}
+              {merging ? (isIndonesian ? 'Menggabungkan…' : 'Merging…') : (isIndonesian ? 'Gabungkan PDF' : 'Merge PDFs')}
             </button>
           </div>
         </div>
 
         <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 shadow-soft dark:border-slate-800/70 dark:bg-slate-900/95">
-          <p className="text-sm font-semibold text-slate-900 dark:text-white">Result</p>
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Hasil' : 'Result'}</p>
           <div className="mt-4 space-y-4 text-sm text-slate-600 dark:text-slate-300">
             <div className="rounded-3xl border border-slate-200/80 bg-white p-4 dark:border-slate-800/80 dark:bg-slate-950">
-              <p className="font-semibold text-slate-900 dark:text-white">Files count</p>
+              <p className="font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Jumlah file' : 'Files count'}</p>
               <p className="mt-2">{files.length}</p>
             </div>
             <div className="rounded-3xl border border-slate-200/80 bg-white p-4 dark:border-slate-800/80 dark:bg-slate-950">
-              <p className="font-semibold text-slate-900 dark:text-white">Preview</p>
-              <p className="mt-2 text-slate-500 dark:text-slate-400">After merge, download your combined PDF.</p>
+              <p className="font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Pratinjau' : 'Preview'}</p>
+              <p className="mt-2 text-slate-500 dark:text-slate-400">{isIndonesian ? 'Setelah digabungkan, unduh file PDF Anda.' : 'After merge, download your combined PDF.'}</p>
             </div>
             <button
               type="button"
@@ -130,7 +135,7 @@ export default function PdfMergeTool() {
               disabled={!mergedUrl}
               className={`inline-flex w-full items-center justify-center rounded-3xl px-4 py-3 text-sm font-semibold text-white transition ${mergedUrl ? 'bg-sky-600 hover:bg-sky-500' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
             >
-              Download merged PDF
+              {isIndonesian ? 'Unduh PDF gabungan' : 'Download merged PDF'}
             </button>
           </div>
         </div>

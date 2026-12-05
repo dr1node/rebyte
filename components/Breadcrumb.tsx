@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import LocalizedLink from './LocalizedLink';
 
 export default function Breadcrumb({ items }: { items: { label: string; href: string }[] }) {
   return (
@@ -8,9 +8,9 @@ export default function Breadcrumb({ items }: { items: { label: string; href: st
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, index) => (
           <li key={item.href} className="flex items-center gap-2">
-            <Link href={item.href} className="hover:text-slate-900 dark:hover:text-white">
+            <LocalizedLink href={item.href} className="hover:text-slate-900 dark:hover:text-white">
               {item.label}
-            </Link>
+            </LocalizedLink>
             {index < items.length - 1 ? <span aria-hidden="true">/</span> : null}
           </li>
         ))}

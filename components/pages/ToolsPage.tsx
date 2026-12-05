@@ -1,14 +1,7 @@
-import Link from 'next/link';
+import LocalizedLink from '../LocalizedLink';
 import { tools, categories } from '../../lib/tools';
-import ToolCard from '../../components/ToolCard';
-import LocalizedText from '../../components/LocalizedText';
-
-export const dynamic = 'force-dynamic';
-
-export const metadata = {
-  title: 'Tools · ReByte',
-  description: 'Browse all available utility tools organized by category.',
-};
+import ToolCard from '../ToolCard';
+import LocalizedText from '../LocalizedText';
 
 export default function ToolsPage({ searchParams }: { searchParams?: { category?: string } }) {
   const category = typeof searchParams?.category === 'string' ? searchParams.category : undefined;
@@ -29,13 +22,13 @@ export default function ToolsPage({ searchParams }: { searchParams?: { category?
 
         <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((item) => (
-            <Link
+            <LocalizedLink
               key={item.key}
               href={`/tools?category=${item.key}`}
               className="rounded-3xl border border-slate-200/80 bg-white/90 p-6 text-center text-slate-900 shadow-soft transition hover:-translate-y-1 dark:border-slate-800/80 dark:bg-slate-900/95 dark:text-white"
             >
               {item.label}
-            </Link>
+            </LocalizedLink>
           ))}
         </div>
 

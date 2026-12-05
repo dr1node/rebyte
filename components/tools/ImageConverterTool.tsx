@@ -2,8 +2,11 @@
 
 import { useState } from 'react';
 import FileDropzone from '../FileDropzone';
+import { useLanguage } from '../../lib/LanguageContext';
 
 export default function ImageConverterTool() {
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
   const [file, setFile] = useState<File | null>(null);
   const [imageSrc, setImageSrc] = useState<string>('');
   const [error, setError] = useState('');
@@ -17,7 +20,7 @@ export default function ImageConverterTool() {
     if (!selectedFile) return;
 
     if (!selectedFile.type.startsWith('image/')) {
-      setError('Please upload a valid image file.');
+      setError(isIndonesian ? 'Silakan unggah file gambar yang valid.' : 'Please upload a valid image file.');
       setFile(null);
       setImageSrc('');
       setFileName('');
@@ -53,7 +56,7 @@ export default function ImageConverterTool() {
       const mimeType = outputFormat === 'jpeg' ? 'image/jpeg' : `image/${outputFormat}`;
       canvas.toBlob((blob) => {
         if (!blob) {
-          setError('Unable to convert the image. Please try again.');
+          setError(isIndonesian ? 'Gambar tidak dapat dikonversi. Silakan coba lagi.' : 'Unable to convert the image. Please try again.');
           setLoading(false);
           return;
         }
@@ -70,7 +73,7 @@ export default function ImageConverterTool() {
         setLoading(false);
       }, mimeType, quality);
     } catch (err) {
-      setError('Unable to convert the image. Please try another file.');
+      setError(isIndonesian ? 'Gambar tidak dapat dikonversi. Coba file lain.' : 'Unable to convert the image. Please try another file.');
       setLoading(false);
     }
   };
@@ -79,15 +82,17 @@ export default function ImageConverterTool() {
     <div className="space-y-6">
       <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 dark:border-slate-800/70 dark:bg-slate-900/95">
         <p className="text-sm text-slate-700 dark:text-slate-300">
-          Convert any image file to PNG, JPG, or WebP directly in the browser without uploading it to a server.
+          {isIndonesian
+            ? 'Konversi file gambar ke PNG, JPG, atau WebP langsung di browser tanpa mengunggahnya ke server.'
+            : 'Convert any image file to PNG, JPG, or WebP directly in the browser without uploading it to a server.'}
         </p>
       </div>
 
       <div className="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-soft dark:border-slate-800/70 dark:bg-slate-950">
-        <FileDropzone label="Upload image file" accept="image/*" onFiles={handleUpload} />
+        <FileDropzone label={isIndonesian ? 'Unggah file gambar' : 'Upload image file'} accept="image/*" onFiles={handleUpload} />
 
         {fileName ? (
-          <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">Selected file: {fileName}</p>
+          <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">{isIndonesian ? 'File terpilih:' : 'Selected file:'} {fileName}</p>
         ) : null}
 
         {error ? (
@@ -99,7 +104,7 @@ export default function ImageConverterTool() {
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-4 rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
             <div className="space-y-3">
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">Output format</p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Format output' : 'Output format'}</p>
               <div className="grid gap-3 sm:grid-cols-3">
                 {[
                   { value: 'png', label: 'PNG' },
@@ -119,7 +124,7 @@ export default function ImageConverterTool() {
             </div>
 
             <div className="space-y-3">
-              <label className="block text-sm font-semibold text-slate-900 dark:text-white">Quality</label>
+              <label className="block text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Kualitas' : 'Quality'}</label>
               <input
                 type="range"
                 min={0.5}
@@ -129,17 +134,17 @@ export default function ImageConverterTool() {
                 onChange={(event) => setQuality(Number(event.target.value))}
                 className="w-full"
               />
-              <p className="text-sm text-slate-600 dark:text-slate-300">Quality: {Math.round(quality * 100)}%</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">{isIndonesian ? 'Kualitas:' : 'Quality:'} {Math.round(quality * 100)}%</p>
             </div>
           </div>
 
           <div className="rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">Preview</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Pratinjau' : 'Preview'}</p>
             <div className="mt-4 min-h-[240px] overflow-hidden rounded-3xl bg-white p-4 dark:bg-slate-950">
               {imageSrc ? (
-                <img src={imageSrc} alt="Image preview" className="h-full w-full object-contain" />
+                <img src={imageSrc} alt={isIndonesian ? 'Pratinjau gambar' : 'Image preview'} className="h-full w-full object-contain" />
               ) : (
-                <p className="text-sm text-slate-500 dark:text-slate-400">Upload an image file to preview it here.</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">{isIndonesian ? 'Unggah file gambar untuk melihat pratinjaunya di sini.' : 'Upload an image file to preview it here.'}</p>
               )}
             </div>
             <button
@@ -148,7 +153,9 @@ export default function ImageConverterTool() {
               disabled={!file || loading}
               className={`mt-4 inline-flex w-full items-center justify-center rounded-3xl px-4 py-3 text-sm font-semibold text-white transition ${file ? 'bg-slate-900 hover:bg-slate-700' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
             >
-              {loading ? 'Converting…' : `Download ${outputFormat === 'jpeg' ? 'JPG' : outputFormat.toUpperCase()}`}
+              {loading
+                ? (isIndonesian ? 'Mengonversi…' : 'Converting…')
+                : `${isIndonesian ? 'Unduh' : 'Download'} ${outputFormat === 'jpeg' ? 'JPG' : outputFormat.toUpperCase()}`}
             </button>
           </div>
         </div>

@@ -2,8 +2,11 @@
 
 import { useState } from 'react';
 import FileDropzone from '../FileDropzone';
+import { useLanguage } from '../../lib/LanguageContext';
 
 export default function JsonFormatterTool() {
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [error, setError] = useState('');
@@ -14,7 +17,7 @@ export default function JsonFormatterTool() {
       setOutput(JSON.stringify(value, null, 2));
       setError('');
     } catch (err) {
-      setError('Invalid JSON. Please check the structure and try again.');
+      setError(isIndonesian ? 'JSON tidak valid. Periksa strukturnya lalu coba lagi.' : 'Invalid JSON. Please check the structure and try again.');
     }
   };
 
@@ -24,17 +27,17 @@ export default function JsonFormatterTool() {
       setOutput(JSON.stringify(value));
       setError('');
     } catch (err) {
-      setError('Invalid JSON. Please check the structure and try again.');
+      setError(isIndonesian ? 'JSON tidak valid. Periksa strukturnya lalu coba lagi.' : 'Invalid JSON. Please check the structure and try again.');
     }
   };
 
   const validateJson = () => {
     try {
       JSON.parse(input);
-      setOutput('JSON is valid.');
+      setOutput(isIndonesian ? 'JSON valid.' : 'JSON is valid.');
       setError('');
     } catch (err) {
-      setError('Invalid JSON. Please check the structure and try again.');
+      setError(isIndonesian ? 'JSON tidak valid. Periksa strukturnya lalu coba lagi.' : 'Invalid JSON. Please check the structure and try again.');
     }
   };
 
@@ -59,7 +62,7 @@ export default function JsonFormatterTool() {
     const file = files[0] ?? null;
     if (!file) return;
     if (!file.type.includes('json') && !file.name.endsWith('.json')) {
-      setError('Please upload a valid JSON file.');
+      setError(isIndonesian ? 'Silakan unggah file JSON yang valid.' : 'Please upload a valid JSON file.');
       return;
     }
 
@@ -68,7 +71,7 @@ export default function JsonFormatterTool() {
       setInput(text);
       setError('');
     } catch (err) {
-      setError('Unable to read the JSON file.');
+      setError(isIndonesian ? 'File JSON tidak dapat dibaca.' : 'Unable to read the JSON file.');
     }
   };
 
@@ -77,28 +80,28 @@ export default function JsonFormatterTool() {
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">JSON Input</p>
-            <FileDropzone label="Upload JSON" accept="application/json,.json" onFiles={handleFileUpload} />
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Input JSON' : 'JSON Input'}</p>
+            <FileDropzone label={isIndonesian ? 'Unggah JSON' : 'Upload JSON'} accept="application/json,.json" onFiles={handleFileUpload} />
           </div>
           <textarea
             value={input}
             onChange={(event) => setInput(event.target.value)}
             rows={10}
             className="w-full rounded-3xl border border-slate-200/80 bg-slate-50 p-4 text-sm leading-6 text-slate-900 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-sky-400 dark:focus:ring-slate-800"
-            placeholder="Paste your JSON here..."
+            placeholder={isIndonesian ? 'Tempel JSON Anda di sini...' : 'Paste your JSON here...'}
           />
         </div>
 
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">Output</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Hasil' : 'Output'}</p>
             <button
               type="button"
               onClick={downloadOutput}
               disabled={!output}
               className={`rounded-3xl px-4 py-3 text-sm font-semibold text-white transition ${output ? 'bg-slate-900 hover:bg-slate-700' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
             >
-              Download JSON
+              {isIndonesian ? 'Unduh JSON' : 'Download JSON'}
             </button>
           </div>
           <textarea
@@ -106,7 +109,7 @@ export default function JsonFormatterTool() {
             readOnly
             rows={10}
             className="w-full rounded-3xl border border-slate-200/80 bg-slate-50 p-4 text-sm leading-6 text-slate-900 outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
-            placeholder="Formatted or validated JSON appears here..."
+            placeholder={isIndonesian ? 'JSON yang diformat atau divalidasi akan muncul di sini...' : 'Formatted or validated JSON appears here...'}
           />
         </div>
       </div>
@@ -119,16 +122,16 @@ export default function JsonFormatterTool() {
 
       <div className="flex flex-wrap gap-3">
         <button type="button" onClick={formatJson} className="rounded-3xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
-          Format JSON
+          {isIndonesian ? 'Format JSON' : 'Format JSON'}
         </button>
         <button type="button" onClick={minifyJson} className="rounded-3xl bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
-          Minify JSON
+          {isIndonesian ? 'Ringkas JSON' : 'Minify JSON'}
         </button>
         <button type="button" onClick={validateJson} className="rounded-3xl bg-sky-100 px-5 py-3 text-sm font-semibold text-sky-700 transition hover:bg-sky-200 dark:bg-sky-900/15 dark:text-sky-200">
-          Validate JSON
+          {isIndonesian ? 'Validasi JSON' : 'Validate JSON'}
         </button>
         <button type="button" onClick={copyOutput} disabled={!output} className={`rounded-3xl ${output ? 'bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700' : 'cursor-not-allowed bg-slate-300 text-slate-500'} px-5 py-3 text-sm font-semibold transition`}>
-          Copy Output
+          {isIndonesian ? 'Salin hasil' : 'Copy Output'}
         </button>
       </div>
     </div>

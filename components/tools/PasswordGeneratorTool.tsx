@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useLanguage } from '../../lib/LanguageContext';
 
 const CHARSETS = {
   lower: 'abcdefghijklmnopqrstuvwxyz',
@@ -22,6 +23,8 @@ const generatePassword = (length: number, options: { lower: boolean; upper: bool
 };
 
 export default function PasswordGeneratorTool() {
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
   const [length, setLength] = useState(16);
   const [includeLower, setIncludeLower] = useState(true);
   const [includeUpper, setIncludeUpper] = useState(true);
@@ -54,7 +57,9 @@ export default function PasswordGeneratorTool() {
     <div className="space-y-6">
       <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 dark:border-slate-800/70 dark:bg-slate-900/95">
         <p className="text-sm text-slate-700 dark:text-slate-300">
-          Generate strong passwords instantly with length and character options for secure account creation.
+          {isIndonesian
+            ? 'Buat kata sandi yang kuat dengan mengatur panjang dan jenis karakter untuk akun yang lebih aman.'
+            : 'Generate strong passwords instantly with length and character options for secure account creation.'}
         </p>
       </div>
 
@@ -63,7 +68,7 @@ export default function PasswordGeneratorTool() {
           <div className="space-y-4">
             <div>
               <label className="flex items-center justify-between text-sm font-semibold text-slate-900 dark:text-white">
-                Password length
+                {isIndonesian ? 'Panjang kata sandi' : 'Password length'}
                 <span className="text-slate-500 dark:text-slate-400">{length}</span>
               </label>
               <input
@@ -78,10 +83,10 @@ export default function PasswordGeneratorTool() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               {[
-                { label: 'Lowercase', checked: includeLower, onChange: () => setIncludeLower((prev) => !prev) },
-                { label: 'Uppercase', checked: includeUpper, onChange: () => setIncludeUpper((prev) => !prev) },
-                { label: 'Numbers', checked: includeNumbers, onChange: () => setIncludeNumbers((prev) => !prev) },
-                { label: 'Symbols', checked: includeSymbols, onChange: () => setIncludeSymbols((prev) => !prev) },
+                { label: isIndonesian ? 'Huruf kecil' : 'Lowercase', checked: includeLower, onChange: () => setIncludeLower((prev) => !prev) },
+                { label: isIndonesian ? 'Huruf besar' : 'Uppercase', checked: includeUpper, onChange: () => setIncludeUpper((prev) => !prev) },
+                { label: isIndonesian ? 'Angka' : 'Numbers', checked: includeNumbers, onChange: () => setIncludeNumbers((prev) => !prev) },
+                { label: isIndonesian ? 'Simbol' : 'Symbols', checked: includeSymbols, onChange: () => setIncludeSymbols((prev) => !prev) },
               ].map((option) => (
                 <button
                   key={option.label}
@@ -97,7 +102,7 @@ export default function PasswordGeneratorTool() {
         </div>
 
         <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 shadow-soft dark:border-slate-800/70 dark:bg-slate-900/95">
-          <p className="text-sm font-semibold text-slate-900 dark:text-white">Output</p>
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Hasil' : 'Output'}</p>
           <div className="mt-4 rounded-3xl border border-slate-200/80 bg-white p-4 text-sm text-slate-900 dark:border-slate-800/80 dark:bg-slate-950 dark:text-slate-100">
             <p className="break-words font-mono text-base leading-7">{password}</p>
           </div>
@@ -108,10 +113,12 @@ export default function PasswordGeneratorTool() {
               disabled={!password}
               className={`inline-flex w-full items-center justify-center rounded-3xl px-4 py-3 text-sm font-semibold text-white transition ${password ? 'bg-slate-900 hover:bg-slate-700' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
             >
-              {copied ? 'Copied!' : 'Copy password'}
+              {copied ? (isIndonesian ? 'Tersalin!' : 'Copied!') : (isIndonesian ? 'Salin kata sandi' : 'Copy password')}
             </button>
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              Keep this password safe and use it for strong logins, account creation, or temporary access codes.
+              {isIndonesian
+                ? 'Simpan kata sandi ini dengan aman untuk login, membuat akun, atau kode akses sementara.'
+                : 'Keep this password safe and use it for strong logins, account creation, or temporary access codes.'}
             </p>
           </div>
         </div>

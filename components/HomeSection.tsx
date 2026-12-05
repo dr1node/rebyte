@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { categories, tools } from '../lib/tools';
 import ToolCard from './ToolCard';
@@ -8,6 +7,7 @@ import SearchBar from './SearchBar';
 import FAQSection from './FAQSection';
 import FeedbackSection from './FeedbackSection';
 import { useLanguage } from '../lib/LanguageContext';
+import LocalizedLink from './LocalizedLink';
 import {
   getRecentToolSlugs,
   RECENT_TOOLS_CHANGE_EVENT,
@@ -120,9 +120,9 @@ export default function HomeSection() {
             {popularTools.map((tool) => <ToolCard key={tool.slug} tool={tool} />)}
           </div>
           <div className="mt-8 flex justify-center">
-            <Link href="/tools" className="inline-flex items-center justify-center rounded-3xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-700 dark:shadow-none">
+            <LocalizedLink href="/tools" className="inline-flex items-center justify-center rounded-3xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-700 dark:shadow-none">
               {t('viewAllTools')}
-            </Link>
+            </LocalizedLink>
           </div>
         </section>
 

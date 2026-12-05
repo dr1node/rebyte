@@ -1,8 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import { useLanguage } from '../../lib/LanguageContext';
 
 export default function UrlEncoderTool() {
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
@@ -16,7 +19,7 @@ export default function UrlEncoderTool() {
       const result = mode === 'encode' ? encodeURIComponent(input) : decodeURIComponent(input);
       setOutput(result);
     } catch (err) {
-      setError('Unable to process the URL. Please check the format and try again.');
+      setError(isIndonesian ? 'URL tidak dapat diproses. Periksa formatnya lalu coba lagi.' : 'Unable to process the URL. Please check the format and try again.');
     }
   };
 
@@ -33,7 +36,7 @@ export default function UrlEncoderTool() {
     <div className="space-y-6">
       <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 dark:border-slate-800/70 dark:bg-slate-900/95">
         <p className="text-sm text-slate-700 dark:text-slate-300">
-          Encode or decode URL strings safely without sending data anywhere.
+          {isIndonesian ? 'Encode atau decode URL dengan aman tanpa mengirim data ke mana pun.' : 'Encode or decode URL strings safely without sending data anywhere.'}
         </p>
       </div>
 
@@ -48,18 +51,18 @@ export default function UrlEncoderTool() {
                   onClick={() => setMode(value as 'encode' | 'decode')}
                   className={`rounded-3xl border px-4 py-3 text-sm font-semibold transition ${mode === value ? 'border-sky-500 bg-sky-50 text-slate-900 dark:border-sky-400 dark:bg-slate-900 dark:text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300'}`}
                 >
-                  {value === 'encode' ? 'Encode' : 'Decode'}
+                  {value === 'encode' ? (isIndonesian ? 'Enkode' : 'Encode') : (isIndonesian ? 'Dekode' : 'Decode')}
                 </button>
               ))}
             </div>
 
             <label className="block text-sm font-semibold text-slate-900 dark:text-white">
-              Input URL
+              {isIndonesian ? 'URL input' : 'Input URL'}
               <textarea
                 rows={6}
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
-                placeholder="Enter text or URL to encode/decode"
+                placeholder={isIndonesian ? 'Masukkan teks atau URL untuk di-encode/decode' : 'Enter text or URL to encode/decode'}
                 className="mt-3 w-full rounded-3xl border border-slate-200/80 bg-slate-50 p-4 text-sm text-slate-900 outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
               />
             </label>
@@ -69,7 +72,9 @@ export default function UrlEncoderTool() {
               onClick={handleTransform}
               className="inline-flex w-full items-center justify-center rounded-3xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
             >
-              {mode === 'encode' ? 'Encode URL' : 'Decode URL'}
+              {mode === 'encode'
+                ? (isIndonesian ? 'Enkode URL' : 'Encode URL')
+                : (isIndonesian ? 'Dekode URL' : 'Decode URL')}
             </button>
 
             {error ? (
@@ -80,7 +85,7 @@ export default function UrlEncoderTool() {
           </div>
 
           <div className="rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">Output</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Hasil' : 'Output'}</p>
             <textarea
               rows={10}
               readOnly
@@ -93,7 +98,7 @@ export default function UrlEncoderTool() {
               disabled={!output}
               className={`mt-4 inline-flex w-full items-center justify-center rounded-3xl px-4 py-3 text-sm font-semibold text-white transition ${output ? 'bg-sky-600 hover:bg-sky-500' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
             >
-              Copy output
+              {isIndonesian ? 'Salin hasil' : 'Copy output'}
             </button>
           </div>
         </div>

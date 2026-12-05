@@ -1,19 +1,21 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { FileText, Home, Info, ShieldCheck, Wrench, X } from 'lucide-react';
+import { BookOpen, FileText, Home, Info, ShieldCheck, Wrench, X } from 'lucide-react';
 import logoImage from '../img/ReByte navbar logo.png';
 import logoImageLight from '../img/ReByte navbar logo light mode.png';
 import { useLanguage } from '../lib/LanguageContext';
+import { getLocalizedPathname } from '../lib/localeRouting';
 import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
+import LocalizedLink from './LocalizedLink';
 
 const menuItems = [
   { key: 'home', href: '/', Icon: Home },
   { key: 'tools', href: '/tools', Icon: Wrench },
+  { key: 'blog', href: '/blog', Icon: BookOpen },
   { key: 'about', href: '/about', Icon: Info },
   { key: 'privacy', href: '/privacy', Icon: ShieldCheck },
   { key: 'terms', href: '/terms', Icon: FileText },
@@ -26,7 +28,7 @@ interface MobileNavDrawerProps {
 
 export default function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
   const pathname = usePathname();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [mounted, setMounted] = useState(open);
   const [isDarkMode, setIsDarkMode] = useState(false);
 
@@ -120,10 +122,11 @@ export default function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps)
 
         <div className="mt-8 space-y-3">
           {menuItems.map(({ href, Icon, key }) => {
-            const isActive = pathname === href;
+            const localizedHref = getLocalizedPathname(href, language);
+            const isActive = pathname === localizedHref;
 
             return (
-              <Link
+              <LocalizedLink
                 key={href}
                 href={href}
                 onClick={handleClose}
@@ -135,7 +138,7 @@ export default function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps)
               >
                 <Icon className={`h-5 w-5 ${isActive ? 'text-sky-600 dark:text-sky-400' : 'text-slate-500 dark:text-slate-400'}`} aria-hidden="true" />
                 {t(key)}
-              </Link>
+              </LocalizedLink>
             );
           })}
         </div>

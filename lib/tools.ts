@@ -473,6 +473,14 @@ export const tools: Tool[] = [
     icon: '/icons/photo-collage.svg',
     related: ['image-cropper', 'image-resizer'],
   },
+  {
+    slug: 'video-to-image',
+    name: 'Video to Image',
+    description: 'Capture selected scenes from a video and download them as PNG or JPG images locally in your browser.',
+    category: 'Image',
+    icon: '/icons/video-to-image.svg',
+    related: ['image-converter', 'image-resizer'],
+  },
 ];
 
 export type ToolSlug = (typeof tools)[number]['slug'];

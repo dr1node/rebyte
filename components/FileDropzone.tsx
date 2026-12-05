@@ -95,6 +95,8 @@ export default function FileDropzone({ accept = '', multiple = false, label, hin
         type="file"
         accept={accept}
         multiple={multiple}
+        aria-hidden="true"
+        tabIndex={-1}
         onChange={(event) => {
           processFiles(Array.from(event.target.files ?? []));
           event.target.value = '';

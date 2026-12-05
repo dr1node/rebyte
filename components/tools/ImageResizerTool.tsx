@@ -2,12 +2,15 @@
 
 import { useEffect, useState, type SyntheticEvent } from 'react';
 import FileDropzone from '../FileDropzone';
+import { useLanguage } from '../../lib/LanguageContext';
 
 export default function ImageResizerTool() {
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
   const [width, setWidth] = useState('800');
   const [height, setHeight] = useState('600');
   const [imageSrc, setImageSrc] = useState('https://via.placeholder.com/800x600');
-  const [imageName, setImageName] = useState('image.png');
+  const [imageName, setImageName] = useState(isIndonesian ? 'gambar.png' : 'image.png');
   const [error, setError] = useState('');
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const [naturalWidth, setNaturalWidth] = useState<number | null>(800);
@@ -26,7 +29,7 @@ export default function ImageResizerTool() {
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
-      setError('Please upload a valid image file.');
+      setError(isIndonesian ? 'Silakan unggah file gambar yang valid.' : 'Please upload a valid image file.');
       return;
     }
 
@@ -77,7 +80,7 @@ export default function ImageResizerTool() {
         URL.revokeObjectURL(url);
       }, 'image/png');
     } catch (err) {
-      setError('Unable to resize and download the image. Please try another file.');
+      setError(isIndonesian ? 'Ukuran gambar tidak dapat diubah atau diunduh. Coba file lain.' : 'Unable to resize and download the image. Please try another file.');
     }
   };
 
@@ -87,20 +90,20 @@ export default function ImageResizerTool() {
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">Upload Image</p>
-              <p className="text-sm text-slate-600 dark:text-slate-300">Use any photo file from your device.</p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Unggah gambar' : 'Upload Image'}</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">{isIndonesian ? 'Pilih file foto dari perangkat Anda.' : 'Use any photo file from your device.'}</p>
             </div>
-            <span className="text-xs text-slate-500 dark:text-slate-400">Image files only</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">{isIndonesian ? 'Hanya file gambar' : 'Image files only'}</span>
           </div>
-          <FileDropzone label="Select or drop an image" accept="image/*" onFiles={handleFileUpload} />
+          <FileDropzone label={isIndonesian ? 'Pilih atau letakkan gambar' : 'Select or drop an image'} accept="image/*" onFiles={handleFileUpload} />
           {imageName ? (
-            <p className="text-sm text-slate-600 dark:text-slate-300">Selected: {imageName}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-300">{isIndonesian ? 'Dipilih:' : 'Selected:'} {imageName}</p>
           ) : null}
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2">
           <label className="space-y-3">
-            <span className="text-sm font-semibold text-slate-900 dark:text-white">Width</span>
+            <span className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Lebar' : 'Width'}</span>
             <input
               type="number"
               value={width}
@@ -109,7 +112,7 @@ export default function ImageResizerTool() {
             />
           </label>
           <label className="space-y-3">
-            <span className="text-sm font-semibold text-slate-900 dark:text-white">Height</span>
+            <span className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Tinggi' : 'Height'}</span>
             <input
               type="number"
               value={height}
@@ -127,9 +130,9 @@ export default function ImageResizerTool() {
       <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 dark:border-slate-800/70 dark:bg-slate-900/95">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">Preview</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Pratinjau' : 'Preview'}</p>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Original: {naturalWidth} x {naturalHeight} px
+              {isIndonesian ? 'Asli:' : 'Original:'} {naturalWidth} x {naturalHeight} px
             </p>
           </div>
           <button
@@ -137,14 +140,14 @@ export default function ImageResizerTool() {
             onClick={downloadImage}
             className="rounded-3xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
           >
-            Download Resized Image
+            {isIndonesian ? 'Unduh gambar yang diubah ukurannya' : 'Download Resized Image'}
           </button>
         </div>
         <div className="mt-4 overflow-hidden rounded-3xl bg-white dark:bg-slate-800">
           <img
             src={imageSrc}
             onLoad={handleImageLoad}
-            alt="Resized preview"
+            alt={isIndonesian ? 'Pratinjau gambar yang diubah ukurannya' : 'Resized image preview'}
             className="block object-contain"
             style={{
               width: `${Number(width) || naturalWidth}px`,

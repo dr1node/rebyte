@@ -2,8 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import FileDropzone from '../FileDropzone';
+import { useLanguage } from '../../lib/LanguageContext';
 
 export default function ImageCropperTool() {
+  const { language } = useLanguage();
+  const isIndonesian = language === 'id';
   const [file, setFile] = useState<File | null>(null);
   const [imageSrc, setImageSrc] = useState('');
   const [cropWidth, setCropWidth] = useState(300);
@@ -15,7 +18,7 @@ export default function ImageCropperTool() {
     const selectedFile = files[0] ?? null;
     if (!selectedFile) return;
     if (!selectedFile.type.startsWith('image/')) {
-      setError('Please upload a valid image file.');
+      setError(isIndonesian ? 'Silakan unggah file gambar yang valid.' : 'Please upload a valid image file.');
       setFile(null);
       setImageSrc('');
       return;
@@ -66,18 +69,20 @@ export default function ImageCropperTool() {
     <div className="space-y-6">
       <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-6 dark:border-slate-800/70 dark:bg-slate-900/95">
         <p className="text-sm text-slate-700 dark:text-slate-300">
-          Crop images to any custom size directly in the browser and download the cropped result without uploading it anywhere.
+          {isIndonesian
+            ? 'Potong gambar ke ukuran khusus langsung di browser dan unduh hasilnya tanpa mengunggah file ke mana pun.'
+            : 'Crop images to any custom size directly in the browser and download the cropped result without uploading it anywhere.'}
         </p>
       </div>
 
       <div className="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-soft dark:border-slate-800/70 dark:bg-slate-950">
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="space-y-5">
-            <FileDropzone label="Upload image file" accept="image/*" onFiles={handleUpload} />
+            <FileDropzone label={isIndonesian ? 'Unggah file gambar' : 'Upload image file'} accept="image/*" onFiles={handleUpload} />
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-sm font-semibold text-slate-900 dark:text-white">
-                Width
+                {isIndonesian ? 'Lebar' : 'Width'}
                 <input
                   type="number"
                   min={50}
@@ -88,7 +93,7 @@ export default function ImageCropperTool() {
                 />
               </label>
               <label className="block text-sm font-semibold text-slate-900 dark:text-white">
-                Height
+                {isIndonesian ? 'Tinggi' : 'Height'}
                 <input
                   type="number"
                   min={50}
@@ -106,7 +111,7 @@ export default function ImageCropperTool() {
               disabled={!file}
               className={`inline-flex w-full items-center justify-center rounded-3xl px-4 py-3 text-sm font-semibold text-white transition ${file ? 'bg-slate-900 hover:bg-slate-700' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
             >
-              Crop image
+              {isIndonesian ? 'Potong gambar' : 'Crop image'}
             </button>
 
             {error ? (
@@ -117,16 +122,16 @@ export default function ImageCropperTool() {
           </div>
 
           <div className="rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">Crop preview</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Pratinjau hasil potong' : 'Crop preview'}</p>
             <div className="mt-4 min-h-[260px] overflow-hidden rounded-3xl bg-white p-4 dark:bg-slate-950">
               {previewUrl ? (
-                <img src={previewUrl} alt="Cropped preview" className="h-full w-full object-contain" />
+                <img src={previewUrl} alt={isIndonesian ? 'Pratinjau gambar yang dipotong' : 'Cropped image preview'} className="h-full w-full object-contain" />
               ) : (
-                <p className="text-sm text-slate-500 dark:text-slate-400">Crop result appears here after using the Crop button.</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">{isIndonesian ? 'Hasil potongan akan muncul di sini setelah Anda memilih Potong gambar.' : 'Crop result appears here after using the Crop button.'}</p>
               )}
             </div>
             <div className="mt-4 rounded-3xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800/80 dark:bg-slate-900">
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">Dimensions</p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">{isIndonesian ? 'Dimensi' : 'Dimensions'}</p>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{previewDimensions}</p>
               <button
                 type="button"
@@ -134,7 +139,7 @@ export default function ImageCropperTool() {
                 disabled={!previewUrl}
                 className={`mt-4 inline-flex w-full items-center justify-center rounded-3xl px-4 py-3 text-sm font-semibold text-white transition ${previewUrl ? 'bg-slate-900 hover:bg-slate-700' : 'cursor-not-allowed bg-slate-300 text-slate-500'}`}
               >
-                Download cropped image
+                {isIndonesian ? 'Unduh gambar hasil potong' : 'Download cropped image'}
               </button>
             </div>
           </div>

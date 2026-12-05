@@ -5,13 +5,8 @@ import { useEffect, useState } from 'react';
 
 const THEME_STORAGE_KEY = 'rebyte-theme';
 
-function getInitialTheme() {
-  if (typeof document === 'undefined') return 'light';
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-}
-
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const isDark = theme === 'dark';
 
   useEffect(() => {

@@ -59,6 +59,7 @@ const indonesianTools: Record<string, { name: string; description: string; categ
   'monthly-budget': { name: 'Pencatat Anggaran Bulanan', description: 'Catat pemasukan dan pengeluaran bulanan, lihat selisihnya, dan ekspor transaksi sebagai CSV di perangkat Anda.', category: 'Utilitas' },
   'recipe-scaler': { name: 'Pengubah Takaran Resep', description: 'Sesuaikan jumlah bahan untuk porsi berbeda dan konversi takaran dapur umum di browser.', category: 'Utilitas' },
   'photo-collage-maker': { name: 'Pembuat Kolase Foto', description: 'Susun foto lokal menjadi kolase yang dapat disesuaikan dan ekspor hasilnya sebagai PNG.', category: 'Gambar' },
+  'video-to-image': { name: 'Video ke Gambar', description: 'Ambil adegan pilihan dari video dan unduh sebagai gambar PNG atau JPG secara lokal di browser.', category: 'Gambar' },
 };
 
 export function getLocalizedTool(tool: Tool, language: Language) {
