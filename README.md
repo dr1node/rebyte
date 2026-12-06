@@ -76,7 +76,7 @@ http://localhost:3000
 
 Screenshots
 
-Screenshots can be added here to showcase the interface and selected tools.
+Check out the [SHOWCASE](./SHOWCASE/) folder.
 
 License and Attribution
 
